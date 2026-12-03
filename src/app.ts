@@ -51,6 +51,7 @@ app.onError((err, c) => {
     {
       error: {
         code: "INTERNAL_ERROR",
+        message: err.message,
       },
     },
     500,

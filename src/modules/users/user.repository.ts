@@ -1,3 +1,4 @@
+import { string } from "zod";
 import { db } from "../../db/client";
 
 type PublicUser = {
@@ -24,7 +25,7 @@ export async function findPublicById(id: string) {
 
 export async function createUser(email: string, hash: string) {
   const [user] = await db<PublicUser[]>`
-    INSERT INTO users (email, password_hash) VALUE (${email}, ${hash})
+    INSERT INTO users (email, password_hash) VALUES (${email}, ${hash})
     ON CONFLICT (email) DO NOTHING RETURNING id, email`;
 
   return user;

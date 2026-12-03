@@ -34,4 +34,7 @@ authRoutes.get("/me", requireAuth, async (c) => {
       401,
     );
   }
+
+  c.header("Cache-Control", "no-store");
+  return c.json({ user });
 });
