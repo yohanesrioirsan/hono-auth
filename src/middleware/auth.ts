@@ -1,7 +1,6 @@
 import { createMiddleware } from "hono/factory";
 import { verifyAccessToken } from "../lib/token";
-import { AppEnv } from "../types";
-import { string } from "zod";
+import type { AppEnv } from "../types";
 
 export const requireAuth = createMiddleware<AppEnv>(async (c, next) => {
   const header = c.req.header("Authorization") ?? "";

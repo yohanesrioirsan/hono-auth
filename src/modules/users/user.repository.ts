@@ -1,4 +1,3 @@
-import { string } from "zod";
 import { db } from "../../db/client";
 
 type PublicUser = {
