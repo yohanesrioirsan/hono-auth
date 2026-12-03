@@ -1,9 +1,4 @@
-import { Hono } from 'hono'
+import { app } from "./app";
+import { env } from "./config/env";
 
-const app = new Hono()
-
-app.get('/', (c) => {
-  return c.text('Hello Hono!')
-})
-
-export default app
+export default { port: env.PORT, fetch: app.fetch };
