@@ -1,4 +1,4 @@
-# hono-login
+# hono-auth
 
 A small email/password authentication API built with [Hono](https://hono.dev) on [Bun](https://bun.sh), backed by PostgreSQL. It provides user registration, login with short-lived JWT access tokens, and a protected `/auth/me` endpoint.
 
